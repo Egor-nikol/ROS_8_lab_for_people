@@ -1,0 +1,14 @@
+[INFO] [1795790623.123383954] [inspection_mission]: WAIT: готовим маршрут из двух точек
+[INFO] [1795790623.126605417] [inspection_mission]: TURN: цель 90°
+[INFO] [1795790635.078282596] [inspection_mission]: APPROACH: подъезд к фюзеляжу до Y = 0.42 м
+[INFO] [1795790647.480127883] [inspection_mission]: TURN: цель 0°
+[INFO] [1795790660.026247469] [inspection_mission]: SCAN 1: первый проход камеры
+[INFO] [1795790715.718831252] [inspection_mission]: HOLD: 2 с, плечо 0.62221 рад
+[INFO] [1795790715.719704535] [inspection_mission]: STOW: возвращаем руку перед переездом
+[INFO] [1795790772.817079504] [inspection_mission]: HOLD: 2 с, плечо -0.00000 рад
+[INFO] [1795790772.818222558] [inspection_mission]: DRIVE 2: переезд вдоль фюзеляжа
+[INFO] [1795790772.819478304] [inspection_mission]: DRIVE: цель X = 0.441 м
+[INFO] [1795790786.425718557] [inspection_mission]: BASE_STOPPED: X = 0.43613 м
+[INFO] [1795790786.426408268] [inspection_mission]: SCAN 2: второй проход камеры
+[INFO] [1795790840.627236666] [inspection_mission]: HOLD: 2 с, плечо 0.61736 рад
+[INFO] [1795790840.628202935] [inspection_mission]: SUCCESS: обе полосы пройдены, база остановлена

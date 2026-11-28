@@ -1,0 +1,412 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="aircraft_inspector">
+  <material name="blue">
+    <color rgba="0.12 0.35 0.65 1" />
+  </material>
+  <material name="metal">
+    <color rgba="0.65 0.69 0.74 1" />
+  </material>
+  <material name="rubber">
+    <color rgba="0.10 0.11 0.13 1" />
+  </material>
+  <material name="orange">
+    <color rgba="1 0.55 0.12 1" />
+  </material>
+  <material name="camera_black">
+    <color rgba="0.18 0.20 0.23 1" />
+  </material>
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/base_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="blue" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/base_link.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.238509283511" rpy="0 0 0" />
+      <mass value="45.0" />
+      <inertia ixx="1.59539419152" ixy="-9.31545902802e-18" ixz="8.50559816251e-17" iyy="2.63456006852" iyz="7.89141530869e-17" izz="3.71396238811" />
+    </inertial>
+  </link>
+  <link name="rear_left_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/rear_left_wheel_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="rubber" />
+    </visual>
+    <inertial>
+      <origin xyz="0 -0.00396778733813 0" rpy="0 0 0" />
+      <mass value="3.0" />
+      <inertia ixx="0.019143831443" ixy="1.20470463006e-16" ixz="4.51764236274e-17" iyy="0.034249793488" iyz="-3.01176157516e-17" izz="0.019143831443" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.15" length="0.10" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_left_wheel_link" />
+    <origin xyz="-0.286429154262 0.35 0.1500000001" />
+    <axis xyz="0 1 0" />
+    <limit effort="30.0" velocity="12.0" />
+    <dynamics damping="0.05" friction="0" />
+  </joint>
+  <link name="front_left_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/front_left_wheel_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="rubber" />
+    </visual>
+    <inertial>
+      <origin xyz="0 -0.00396778733813 0" rpy="0 0 0" />
+      <mass value="3.0" />
+      <inertia ixx="0.019143831443" ixy="9.03528472549e-17" ixz="4.51764236274e-17" iyy="0.034249793488" iyz="0" izz="0.019143831443" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.15" length="0.10" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="front_left_wheel_link" />
+    <origin xyz="0.278570845738 0.35 0.1500000001" />
+    <axis xyz="0 1 0" />
+    <limit effort="30.0" velocity="12.0" />
+    <dynamics damping="0.05" friction="0" />
+  </joint>
+  <link name="rear_right_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/rear_right_wheel_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="rubber" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0.00396778733813 0" rpy="0 0 0" />
+      <mass value="3.0" />
+      <inertia ixx="0.019143831443" ixy="9.03528472549e-17" ixz="0" iyy="0.034249793488" iyz="3.01176157516e-17" izz="0.019143831443" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.15" length="0.10" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_right_wheel_link" />
+    <origin xyz="-0.286429154262 -0.35 0.1500000001" />
+    <axis xyz="0 1 0" />
+    <limit effort="30.0" velocity="12.0" />
+    <dynamics damping="0.05" friction="0" />
+  </joint>
+  <link name="front_right_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/front_right_wheel_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="rubber" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0.00396778733813 0" rpy="0 0 0" />
+      <mass value="3.0" />
+      <inertia ixx="0.019143831443" ixy="0" ixz="-3.01176157516e-17" iyy="0.034249793488" iyz="-1.20470463006e-16" izz="0.019143831443" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.15" length="0.10" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="front_right_wheel_link" />
+    <origin xyz="0.278570845738 -0.35 0.1500000001" />
+    <axis xyz="0 1 0" />
+    <limit effort="30.0" velocity="12.0" />
+    <dynamics damping="0.05" friction="0" />
+  </joint>
+  <link name="turret_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/turret_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/turret_link.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.000363185393214 1.90525060809e-05 0.0454599068551" rpy="0 0 0" />
+      <mass value="6.0" />
+      <inertia ixx="0.0253476028469" ixy="-9.22816144737e-05" ixz="-0.000160421307489" iyy="0.0262169253138" iyz="-8.41561360547e-06" izz="0.0325027228769" />
+    </inertial>
+  </link>
+  <joint name="turret_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="turret_link" />
+    <origin xyz="0 0 0.3875000001" />
+    <axis xyz="0 0 1" />
+    <limit effort="80.0" velocity="0.6" lower="-3.141592653589793" upper="3.141592653589793" />
+    <dynamics damping="0.2" friction="0" />
+  </joint>
+  <link name="upper_arm_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/upper_arm_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="metal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/upper_arm_link.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.336977262566 -0.0355632334673 0.212559622201" rpy="0 0 0" />
+      <mass value="3.0" />
+      <inertia ixx="0.054927381043" ixy="-0.0138465703592" ixz="0.0826984142238" iyy="0.185081445494" iyz="0.0087005706173" izz="0.133867616406" />
+    </inertial>
+  </link>
+  <joint name="shoulder_joint" type="revolute">
+    <parent link="turret_link" />
+    <child link="upper_arm_link" />
+    <origin xyz="0.00208113299586 0.000218952742498 0.15" />
+    <axis xyz="-0.10463095682 0.994511117522 0" />
+    <limit effort="120.0" velocity="0.4" lower="-0.5" upper="0.8" />
+    <dynamics damping="0.2" friction="0" />
+  </joint>
+  <link name="forearm_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/forearm_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="metal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/forearm_link.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.439617137947 0.046141046912 0.0843076975388" rpy="0 0 0" />
+      <mass value="3.0" />
+      <inertia ixx="0.0100381292555" ixy="-0.0179743142735" ixz="-0.0326566517421" iyy="0.178991884425" iyz="-0.00343575517468" izz="0.174050581799" />
+    </inertial>
+  </link>
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_arm_link" />
+    <child link="forearm_link" />
+    <origin xyz="-0.673977497412 -0.0709081167487 0.425119244402" />
+    <axis xyz="-0.10463095682 0.994511117522 0" />
+    <limit effort="80.0" velocity="0.5" lower="-1.5" upper="0.5" />
+    <dynamics damping="0.15" friction="0" />
+  </joint>
+  <link name="camera_mount_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/camera_mount_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/camera_mount_link.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.00310810280971 0.000216615059539 0.000483541449326" rpy="0 0 0" />
+      <mass value="0.25" />
+      <inertia ixx="0.000108730054739" ixy="-1.75697463818e-05" ixz="-2.02790598976e-05" iyy="0.000273880978727" iyz="-2.13352814541e-06" izz="0.000235020272744" />
+    </inertial>
+  </link>
+  <joint name="camera_tilt_joint" type="revolute">
+    <parent link="forearm_link" />
+    <child link="camera_mount_link" />
+    <origin xyz="0.879211303613 0.0925004440099 0.168615395078" />
+    <axis xyz="-0.10463095682 0.994511117522 0" />
+    <limit effort="10.0" velocity="0.8" lower="-1.5707963267948966" upper="1.5707963267948966" />
+    <dynamics damping="0.05" friction="0" />
+  </joint>
+  <link name="camera_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/camera_link.stl" scale="1 1 1" />
+      </geometry>
+      <material name="camera_black" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://aircraft_inspector_description/meshes/camera_link.stl" scale="1 1 1" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0719057491184 0.000267317625221 0.0111096141448" rpy="0 0 0" />
+      <mass value="0.8" />
+      <inertia ixx="0.000882203646414" ixy="-8.34773525713e-07" ixz="-8.07577475385e-05" iyy="0.00122272521549" iyz="-3.09089268758e-06" izz="0.00139249323726" />
+    </inertial>
+  </link>
+  <joint name="camera_pan_joint" type="revolute">
+    <parent link="camera_mount_link" />
+    <child link="camera_link" />
+    <origin xyz="0.0516049033495 0.00531888751296 0.00805639106802" />
+    <axis xyz="-0.152612771129 -0.0160561505897 0.988155626466" />
+    <limit effort="10.0" velocity="0.8" lower="-1.5707963267948966" upper="1.5707963267948966" />
+    <dynamics damping="0.05" friction="0" />
+  </joint>
+  <link name="camera_optical_frame" />
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link" />
+    <child link="camera_optical_frame" />
+    <origin xyz="0.138357428662 0.000514359139778 0.0213765611979" rpy="-1.41748888283 0.0153076687929 -1.56471348974" />
+  </joint>
+  <ros2_control name="GazeboSimSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="rear_left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-12.0</param>
+        <param name="max">12.0</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="front_left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-12.0</param>
+        <param name="max">12.0</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rear_right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-12.0</param>
+        <param name="max">12.0</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="front_right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-12.0</param>
+        <param name="max">12.0</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="turret_joint">
+      <command_interface name="position">
+        <param name="min">-3.141592653589793</param>
+        <param name="max">3.141592653589793</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="shoulder_joint">
+      <command_interface name="position">
+        <param name="min">-0.5</param>
+        <param name="max">0.8</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="elbow_joint">
+      <command_interface name="position">
+        <param name="min">-1.5</param>
+        <param name="max">0.5</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="camera_tilt_joint">
+      <command_interface name="position">
+        <param name="min">-1.5707963267948966</param>
+        <param name="max">1.5707963267948966</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="camera_pan_joint">
+      <command_interface name="position">
+        <param name="min">-1.5707963267948966</param>
+        <param name="max">1.5707963267948966</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find aircraft_inspector_description)/config/controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+      <topic>/model/aircraft_inspector/joint_state</topic>
+    </plugin>
+  </gazebo>
+    <gazebo>
+    <plugin filename="gz-sim-pose-publisher-system"
+            name="gz::sim::systems::PosePublisher">
+      <publish_model_pose>true</publish_model_pose>
+      <publish_link_pose>false</publish_link_pose>
+      <publish_nested_model_pose>false</publish_nested_model_pose>
+      <use_pose_vector_msg>true</use_pose_vector_msg>
+      <update_frequency>50</update_frequency>
+    </plugin>
+  </gazebo>
+</robot>

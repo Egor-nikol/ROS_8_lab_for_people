@@ -1,0 +1,14 @@
+[INFO] [1795792579.194514679] [inspection_mission]: WAIT: готовим маршрут из двух точек
+[INFO] [1795792579.197598345] [inspection_mission]: TURN: цель 90°
+[INFO] [1795792594.503543278] [inspection_mission]: APPROACH: подъезд к фюзеляжу до Y = 0.42 м
+[INFO] [1795792609.966847333] [inspection_mission]: TURN: цель 0°
+[INFO] [1795792625.660132278] [inspection_mission]: SCAN 1: первый проход камеры
+[INFO] [1795792702.896194339] [inspection_mission]: HOLD: 2 с, плечо 0.62222 рад
+[INFO] [1795792702.897596606] [inspection_mission]: STOW: возвращаем руку перед переездом
+[INFO] [1795792775.659732576] [inspection_mission]: HOLD: 2 с, плечо -0.00000 рад
+[INFO] [1795792775.660581593] [inspection_mission]: DRIVE 2: переезд вдоль фюзеляжа
+[INFO] [1795792775.661669273] [inspection_mission]: DRIVE: цель X = 0.441 м
+[INFO] [1795792792.178984816] [inspection_mission]: BASE_STOPPED: X = 0.43615 м
+[INFO] [1795792792.179841486] [inspection_mission]: SCAN 2: второй проход камеры
+[ERROR] [1795792819.198477894] [inspection_mission]: FAILED: Истекло общее время миссии
+FAIL: Миссия завершилась с кодом 1

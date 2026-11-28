@@ -1,0 +1,45 @@
+controller_manager:
+  ros__parameters:
+    use_sim_time: true
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    base_controller:
+      type: diff_drive_controller/DiffDriveController
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+base_controller:
+  ros__parameters:
+    left_wheel_names: [front_left_wheel_joint, rear_left_wheel_joint]
+    right_wheel_names: [front_right_wheel_joint, rear_right_wheel_joint]
+    wheel_separation: 0.70
+    wheel_radius: 0.15
+
+    base_frame_id: base_link
+    odom_frame_id: odom
+    enable_odom_tf: true
+    open_loop: false
+    position_feedback: true
+    publish_rate: 50.0
+    cmd_vel_timeout: 0.5
+
+arm_controller:
+  ros__parameters:
+    joints: [turret_joint, shoulder_joint, elbow_joint,
+             camera_tilt_joint, camera_pan_joint]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    allow_partial_joints_goal: false
+
+    constraints:
+      goal_time: 2.0
+      stopped_velocity_tolerance: 0.1
+      turret_joint: {trajectory: 0.30, goal: 0.03}
+      shoulder_joint: {trajectory: 0.30, goal: 0.03}
+      elbow_joint: {trajectory: 0.30, goal: 0.03}
+      camera_tilt_joint: {trajectory: 0.30, goal: 0.03}
+      camera_pan_joint: {trajectory: 0.30, goal: 0.03}

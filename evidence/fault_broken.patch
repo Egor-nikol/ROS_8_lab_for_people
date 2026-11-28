@@ -1,0 +1,11 @@
+--- a/task08/scripts/check_inspection_fault.py
++++ b/task08/scripts/check_inspection_fault.py
+@@ -36,7 +36,7 @@
+         return now
+ 
+     def fresh(self, sample):
+-        if self.broken and self.injected and sample is self.shoulder:
++        if self.injected and sample is self.shoulder:
+             return True
+         return super().fresh(sample)
+ 
